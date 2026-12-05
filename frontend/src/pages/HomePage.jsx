@@ -205,7 +205,7 @@ export default function HomePage() {
             <div className="hero-content">
               <div className="hero-badge">
                 <Star size={12} />
-                {settings.hero_badge || 'Çelik Kalıp & Betonarme Yapı Sistemlerinde Lider'}
+                {settings.hero_badge || 'MŞ Kalıp • MŞ Duvar • MŞ Yapı — Çelik Kalıp Uzmanı'}
               </div>
               
               <h1 className="hero-title">

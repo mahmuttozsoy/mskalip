@@ -20,25 +20,46 @@ const statusLabels = {
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [project, setProject] = useState(() => getFallbackProjectBySlug(slug));
+  const [loading, setLoading] = useState(() => !getFallbackProjectBySlug(slug));
   const [lightbox, setLightbox] = useState({ open: false, index: 0 });
   const [activeImage, setActiveImage] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setLoading(true);
+    const fallback = getFallbackProjectBySlug(slug);
+    if (fallback) {
+      setProject(fallback);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     api
       .get(`/projects/${slug}`)
       .then((res) => {
-        setProject(res.data.project || getFallbackProjectBySlug(slug));
+        const loaded = res.data.project || fallback;
+        setProject(loaded);
         setActiveImage(0);
       })
       .catch(() => {
-        setProject(getFallbackProjectBySlug(slug));
+        setProject(fallback);
       })
       .finally(() => setLoading(false));
   }, [slug]);
+
+  useEffect(() => {
+    if (project?.title) {
+      document.title = `${project.title} | MŞ Kalıp Duvar Yapı`;
+    } else if (!loading && !project) {
+      // Geçersiz proje URL'lerinin Google'da "Proje Bulunamadı" olarak indekslenmesini engelle
+      let meta = document.querySelector('meta[name="robots"]');
+      if (meta) meta.setAttribute('content', 'noindex, nofollow');
+    }
+    return () => {
+      let meta = document.querySelector('meta[name="robots"]');
+      if (meta) meta.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    };
+  }, [project, loading]);
 
   const getImgUrl = (path) => {
     if (!path) return '/uploads/images/sah-photo-067.jpg';

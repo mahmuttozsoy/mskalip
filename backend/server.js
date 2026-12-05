@@ -128,36 +128,51 @@ app.use(express.static(path.join(__dirname, '..', 'frontend', 'public')));
 
 const ROUTE_SEO_META = {
   '/projeler': {
-    title: 'Çelik Kalıp & Betonarme Projelerimiz | Mustafa Şahin — MŞ Group İnşaat (MŞ Kalıp)',
-    desc: 'Mustafa Şahin öncülüğündeki MŞ Group İnşaat & Mimarlık (MŞ Kalıp) tarafından çelik kalıp sistemleriyle tamamlanan ve devam eden toplu konut, yüksek istinat duvarı, perde beton, radye temel ve endüstriyel tesis projeleri.',
+    title: 'Projelerimiz | MŞ Kalıp Duvar Yapı',
+    desc: 'MŞ Kalıp Duvar Yapı (MŞ Kalıp, MŞ Duvar, MŞ Yapı) tarafından çelik kalıp sistemleriyle tamamlanan ve devam eden toplu konut, yüksek istinat duvarı, perde beton, radye temel ve endüstriyel tesis projeleri.',
   },
   '/hizmetler': {
-    title: 'Çelik Kalıp Sistemleri & Betonarme İnşaat Hizmetlerimiz | MŞ Kalıp — Mustafa Şahin',
-    desc: 'Mustafa Şahin — MŞ Group İnşaat (MŞ Kalıp): Endüstriyel çelik kalıp sistemleri, perde ve kolon çelik kalıp uygulamaları, tünel kalıp, betonarme kaba inşaat, ağır demir donatı, radye temel ve anahtar teslim inşaat hizmetlerimiz.',
+    title: 'Çelik Kalıp, İstinat Duvarı & Yapı Hizmetlerimiz | MŞ Kalıp Duvar Yapı',
+    desc: 'MŞ Kalıp, MŞ Duvar ve MŞ Yapı: Endüstriyel çelik kalıp sistemleri, yüksek istinat duvarı, perde ve kolon çelik kalıp, tünel kalıp, betonarme kaba inşaat ve anahtar teslim yapı hizmetlerimiz.',
   },
   '/hakkimizda': {
-    title: 'Hakkımızda & Vizyonumuz | Mustafa Şahin — MŞ Group İnşaat (MŞ Kalıp)',
-    desc: 'Kurucumuz Mustafa Şahin liderliğinde 15 yılı aşkın tecrübemiz, modern çelik kalıp parkurumuz ve uzman mühendis kadromuz ile Türkiye genelinde betonarme, çelik kalıp ve anahtar teslim yapı projeleri üretiyoruz.',
+    title: 'Hakkımızda & Vizyonumuz | MŞ Kalıp Duvar Yapı — Mustafa Şahin',
+    desc: 'Kurucumuz Mustafa Şahin liderliğinde MŞ Kalıp Duvar Yapı (MŞ Kalıp, MŞ Duvar, MŞ Yapı); 15 yılı aşkın tecrübesiyle Türkiye genelinde çelik kalıp, istinat duvarı ve betonarme yapı projeleri üretmektedir.',
   },
   '/galeri': {
-    title: 'Çelik Kalıp & Şantiye Saha Galerisi | Mustafa Şahin — MŞ Group İnşaat (MŞ Kalıp)',
-    desc: 'Şantiyelerimizden 148 uygulama fotoğrafı ve 14 saha videosu ile çelik kalıp montajı, perde beton dökümü, vinç operasyonu ve ağır demir donatı çalışmalarımızı inceleyin.',
+    title: 'Şantiye & Çelik Kalıp Galerisi | MŞ Kalıp Duvar Yapı',
+    desc: 'MŞ Kalıp Duvar Yapı şantiyelerinden 148 uygulama fotoğrafı ve 14 saha videosu ile çelik kalıp montajı, istinat duvarı, perde beton dökümü ve ağır demir donatı çalışmalarımızı inceleyin.',
   },
   '/iletisim': {
-    title: 'İletişim & Çelik Kalıp / İnşaat Teklifi | Mustafa Şahin — MŞ Group (+90 536 869 62 51)',
-    desc: 'Mustafa Şahin — MŞ Group İnşaat (MŞ Kalıp) ile çelik kalıp uygulamaları, betonarme kaba inşaat ve anahtar teslim projeleriniz için ücretsiz keşif ve fiyat teklifi alın. Tel & WhatsApp: +90 536 869 62 51.',
+    title: 'İletişim & Ücretsiz Keşif | MŞ Kalıp Duvar Yapı (+90 536 869 62 51)',
+    desc: 'MŞ Kalıp Duvar Yapı (Mustafa Şahin) ile çelik kalıp, istinat duvarı ve betonarme yapı projeleriniz için ücretsiz keşif ve fiyat teklifi alın. Tel & WhatsApp: +90 536 869 62 51.',
   },
 };
 
 // Tüm /api ve /uploads dışındaki GET isteklerini React SPA (index.html) uygulamasına yönlendir (Googlebot için sayfa bazlı SEO meta etiketleriyle)
-app.use((req, res, next) => {
+app.use(async (req, res, next) => {
   if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
     return next();
   }
   const indexHtml = path.join(frontendDist, 'index.html');
   if (fs.existsSync(indexHtml)) {
     const cleanPath = req.path.replace(/\/+$/, '') || '/';
-    const seo = ROUTE_SEO_META[cleanPath];
+    let seo = ROUTE_SEO_META[cleanPath];
+
+    // Proje detay sayfaları (/projeler/:slug) için dinamik SEO başlığı enjekte et
+    if (!seo && cleanPath.startsWith('/projeler/')) {
+      const slug = cleanPath.replace('/projeler/', '');
+      try {
+        const [rows] = await db.query('SELECT title, short_description FROM projects WHERE slug = ? LIMIT 1', [slug]);
+        if (rows && rows[0]) {
+          seo = {
+            title: `${rows[0].title} | MŞ Kalıp Duvar Yapı`,
+            desc: rows[0].short_description || `${rows[0].title} — MŞ Kalıp Duvar Yapı (MŞ Kalıp, MŞ Duvar, MŞ Yapı) proje detayları.`,
+          };
+        }
+      } catch {}
+    }
+
     if (seo) {
       try {
         let html = fs.readFileSync(indexHtml, 'utf8');
@@ -176,7 +191,7 @@ app.use((req, res, next) => {
     }
     return res.sendFile(indexHtml);
   }
-  res.status(200).send('MŞ Group API Sunucusu Çalışıyor');
+  res.status(200).send('MŞ Kalıp Duvar Yapı API Sunucusu Çalışıyor');
 });
 
 // 404 Handler
