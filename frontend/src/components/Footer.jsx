@@ -29,8 +29,8 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Brand */}
           <div className="footer-brand">
-            <Link to="/" className="logo-wrap">
-              <img src="/logo.png" alt="MŞ Group İnşaat" className="footer-logo-img" />
+            <Link to="/" className="logo-wrap" title="MŞ Kalıp Duvar Yapı">
+              <img src="/logo.png" alt="MŞ Kalıp Duvar Yapı" className="footer-logo-img" />
             </Link>
             <p>
               {settings.footer_description ||

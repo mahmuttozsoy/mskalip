@@ -205,7 +205,7 @@ export default function HomePage() {
             <div className="hero-content">
               <div className="hero-badge">
                 <Star size={12} />
-                {settings.hero_badge || 'MŞ Kalıp • MŞ Duvar • MŞ Yapı — Çelik Kalıp Uzmanı'}
+                {settings.hero_badge || 'MŞ Kalıp Duvar Yapı — Çelik Kalıp & Betonarme Uzmanı'}
               </div>
               
               <h1 className="hero-title">
@@ -216,7 +216,7 @@ export default function HomePage() {
               
               <p className="hero-description">
                 {settings.hero_description ||
-                  'MŞ Group İnşaat Mimarlık olarak yüksek dayanımlı çelik kalıp sistemleri, betonarme kaba inşaat, ağır demir donatı ve anahtar teslim yapı projelerinde 15 yılı aşkın uzmanlığımızla hizmet veriyoruz.'}
+                  'MŞ Kalıp Duvar Yapı olarak yüksek dayanımlı çelik kalıp sistemleri, yüksek istinat duvarı, perde beton, ağır demir donatı ve anahtar teslim betonarme yapı projelerinde 15 yılı aşkın uzmanlığımızla hizmet veriyoruz.'}
               </p>
               
               <div className="hero-actions">
@@ -475,7 +475,7 @@ export default function HomePage() {
                   <span style={{ fontFamily: 'var(--font-primary)', fontWeight: 700 }}>&amp;</span> Ağır Betonarme Uygulamaları
                 </h2>
                 <p style={{ color: 'rgba(255,255,255,0.78)', fontSize: '15px', lineHeight: 1.8, marginBottom: '24px' }}>
-                  <strong>MŞ Group İnşaat (MŞ Kalıp)</strong> olarak yüksek basınca dayanıklı <strong>çelik kalıp sistemleri</strong>,
+                  <strong>MŞ Kalıp Duvar Yapı</strong> olarak yüksek basınca dayanıklı <strong>çelik kalıp sistemleri</strong>,
                   vinç destekli modüler ve tünel çelik kalıp montajı, yüksek kotlu perde beton, istinat duvarı ve radye temel
                   imalatlarında milimetrik ölçü hassasiyeti ve pürüzsüz brüt beton yüzey kalitesi sunuyoruz.
                 </p>

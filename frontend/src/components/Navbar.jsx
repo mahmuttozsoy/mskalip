@@ -46,8 +46,8 @@ export default function Navbar() {
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container">
           <div className="navbar-inner">
-            <Link to="/" className="navbar-logo">
-              <img src="/logo.png" alt="MŞ Group İnşaat" className="navbar-logo-img" />
+            <Link to="/" className="navbar-logo" title="MŞ Kalıp Duvar Yapı" aria-label="MŞ Kalıp Duvar Yapı">
+              <img src="/logo.png" alt="MŞ Kalıp Duvar Yapı" className="navbar-logo-img" />
             </Link>
 
             <div className="navbar-links">
