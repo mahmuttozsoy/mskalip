@@ -44,12 +44,17 @@ export default function AdminDashboard() {
     <div>
       <div className="admin-topbar">
         <div className="admin-topbar-title">
-          <h1>Dashboard</h1>
-          <p>Şah Group Yönetim Paneli'ne hoş geldiniz</p>
+          <h1>Yönetim Özeti</h1>
+          <p>MŞ Kalıp Duvar Yapı Yönetim Paneli'ne hoş geldiniz</p>
         </div>
-        <Link to="/admin/projeler" className="admin-btn admin-btn-primary">
-          + Yeni Proje
-        </Link>
+        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+          <Link to="/admin/medya" className="admin-btn admin-btn-secondary">
+            <Image size={16} /> Fotoğraf Yükle
+          </Link>
+          <Link to="/admin/projeler" className="admin-btn admin-btn-primary">
+            + Yeni Proje
+          </Link>
+        </div>
       </div>
 
       <div className="admin-content">
@@ -95,10 +100,14 @@ export default function AdminDashboard() {
               </thead>
               <tbody>
                 {recentMessages.map(msg => (
-                  <tr key={msg.id}>
+                  <tr
+                    key={msg.id}
+                    onClick={() => window.location.assign('/admin/mesajlar')}
+                    style={{ cursor: 'pointer' }}
+                  >
                     <td style={{ color: 'white', fontWeight: 600 }}>{msg.name}</td>
                     <td>{msg.phone || '-'}</td>
-                    <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <td style={{ maxWidth: '220px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {msg.message}
                     </td>
                     <td>
@@ -106,7 +115,7 @@ export default function AdminDashboard() {
                         {msg.is_read ? 'Okundu' : 'Yeni'}
                       </span>
                     </td>
-                    <td style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
+                    <td style={{ fontSize: '12px', color: 'rgba(255,255,255,0.55)' }}>
                       {new Date(msg.created_at).toLocaleDateString('tr-TR')}
                     </td>
                   </tr>
@@ -117,12 +126,12 @@ export default function AdminDashboard() {
         </div>
 
         {/* Quick Actions */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginTop: '24px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginTop: '24px' }}>
           {[
             { label: 'Site İçeriğini Düzenle', desc: 'Ana sayfa, hakkımızda, sayaçlar ve kategoriler', to: '/admin/icerik', icon: Eye, color: '#f59e0b' },
-            { label: 'Proje Ekle & Düzenle', desc: 'Yeni proje oluşturun ve kapak seçin', to: '/admin/projeler', icon: FolderOpen, color: '#B8860B' },
+            { label: 'Proje Ekle & Düzenle', desc: 'Yeni proje oluşturun ve kapak seçin', to: '/admin/projeler', icon: FolderOpen, color: '#C89D28' },
             { label: 'Medya Yükle', desc: 'Fotoğraf ve video kütüphanesi', to: '/admin/medya', icon: Image, color: '#3b82f6' },
-            { label: 'Site Ayarları', desc: 'İletişim ve sosyal medya bilgileri', to: '/admin/ayarlar', icon: TrendingUp, color: '#10b981' },
+            { label: 'Site Ayarları', desc: 'İletişim, sosyal medya ve şifre ayarları', to: '/admin/ayarlar', icon: TrendingUp, color: '#10b981' },
           ].map((action, i) => (
             <Link
               key={i}
@@ -131,16 +140,16 @@ export default function AdminDashboard() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '16px',
-                background: '#1a1a2e',
-                border: '1px solid rgba(255,255,255,0.06)',
-                borderRadius: '12px',
+                background: '#111B2E',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: '14px',
                 padding: '20px',
                 textDecoration: 'none',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer',
               }}
-              onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(184,134,11,0.3)'}
-              onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'}
+              onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(200,157,40,0.45)'}
+              onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'}
             >
               <div style={{ width: '44px', height: '44px', background: `${action.color}15`, borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                 <action.icon size={20} color={action.color} />

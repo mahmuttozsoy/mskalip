@@ -61,6 +61,21 @@ export default function ProjectDetailPage() {
     };
   }, [project, loading]);
 
+  const mediaList = project?.media || [];
+  const images = mediaList.filter((m) => m.file_type === 'image');
+  const videos = mediaList.filter((m) => m.file_type === 'video');
+
+  useEffect(() => {
+    if (!lightbox.open || images.length === 0) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightbox({ open: false, index: 0 });
+      if (e.key === 'ArrowLeft') setLightbox((l) => ({ ...l, index: (l.index - 1 + images.length) % images.length }));
+      if (e.key === 'ArrowRight') setLightbox((l) => ({ ...l, index: (l.index + 1) % images.length }));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox.open, images.length]);
+
   const getImgUrl = (path) => {
     if (!path) return '/uploads/images/sah-photo-067.jpg';
     if (path.startsWith('http') || path.startsWith('/uploads')) return path;
@@ -120,9 +135,6 @@ export default function ProjectDetailPage() {
     );
   }
 
-  const mediaList = project.media || [];
-  const images = mediaList.filter((m) => m.file_type === 'image');
-  const videos = mediaList.filter((m) => m.file_type === 'video');
   const mainCover =
     images[activeImage]?.file_path ||
     images[0]?.file_path ||

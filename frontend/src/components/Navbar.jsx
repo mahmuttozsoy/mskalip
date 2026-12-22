@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Lock } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
 import api from '../lib/api';
+import { getWhatsappUrl } from '../lib/socialHelpers';
 
 const navLinks = [
   { label: 'Ana Sayfa', to: '/' },
@@ -119,10 +120,21 @@ export default function Navbar() {
           </Link>
         ))}
         
-        <a href={`tel:${phone.replace(/\s+/g, '')}`} className="btn btn-primary" style={{ marginTop: '8px' }}>
-          <Phone size={16} />
-          Bizi Arayın
-        </a>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center', marginTop: '8px' }}>
+          <a href={`tel:${phone.replace(/\s+/g, '')}`} className="btn btn-primary">
+            <Phone size={16} />
+            Bizi Arayın
+          </a>
+          <a
+            href={getWhatsappUrl(phone, phone)}
+            target="_blank"
+            rel="noreferrer"
+            className="btn"
+            style={{ background: '#25D366', color: 'white', boxShadow: '0 8px 24px rgba(37,211,102,0.3)' }}
+          >
+            WhatsApp
+          </a>
+        </div>
       </div>
     </>
   );

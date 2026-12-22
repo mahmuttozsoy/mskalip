@@ -142,7 +142,7 @@ export default function AdminMedia() {
           <h1>Medya Yönetimi</h1>
           <p>{media.length} dosya</p>
         </div>
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           <select
             value={uploadProjectId}
             onChange={(e) => setUploadProjectId(e.target.value)}

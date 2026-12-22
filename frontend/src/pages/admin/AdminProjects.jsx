@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Save, Plus, Trash2, Pencil, X, Upload, Star, Image as ImageIcon } from 'lucide-react';
+import { Save, Plus, Trash2, Pencil, X, Upload, Star, Image as ImageIcon, Search } from 'lucide-react';
 import api from '../../lib/api';
 import toast from 'react-hot-toast';
 
@@ -29,6 +29,7 @@ export default function AdminProjects() {
   const [allMedia, setAllMedia] = useState([]);
   const [showMediaPicker, setShowMediaPicker] = useState(false);
   const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
   const [form, setForm] = useState(initialForm);
 
   useEffect(() => {
@@ -502,10 +503,41 @@ export default function AdminProjects() {
 
         {/* Projects Table */}
         <div className="admin-table-card">
+          <div className="admin-table-header" style={{ flexWrap: 'wrap', gap: '12px' }}>
+            <h3>Kayıtlı Projeler ({projects.length})</h3>
+            <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '320px' }}>
+              <Search
+                size={15}
+                style={{
+                  position: 'absolute',
+                  left: '12px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  color: 'rgba(255,255,255,0.45)',
+                }}
+              />
+              <input
+                type="text"
+                placeholder="Proje adı veya konum ara..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '9px 14px 9px 36px',
+                  borderRadius: '10px',
+                  background: '#0B1220',
+                  border: '1px solid rgba(255,255,255,0.14)',
+                  color: 'white',
+                  fontSize: '13px',
+                }}
+              />
+            </div>
+          </div>
+
           {loading ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: 'rgba(255,255,255,0.4)' }}>Yükleniyor...</div>
+            <div style={{ padding: '40px', textAlign: 'center', color: 'rgba(255,255,255,0.55)' }}>Yükleniyor...</div>
           ) : projects.length === 0 ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: 'rgba(255,255,255,0.3)' }}>
+            <div style={{ padding: '60px', textAlign: 'center', color: 'rgba(255,255,255,0.5)' }}>
               <p>Henüz proje yok. Yukarıdan yeni proje ekleyin.</p>
             </div>
           ) : (
@@ -522,7 +554,15 @@ export default function AdminProjects() {
                 </tr>
               </thead>
               <tbody>
-                {projects.map((project) => (
+                {projects
+                  .filter(
+                    (p) =>
+                      !searchTerm ||
+                      p.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                      p.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                      p.category_name?.toLowerCase().includes(searchTerm.toLowerCase())
+                  )
+                  .map((project) => (
                   <tr key={project.id}>
                     <td style={{ width: '64px' }}>
                       {project.cover_image ? (

@@ -35,12 +35,12 @@ function App() {
           position="top-right"
           toastOptions={{
             style: {
-              background: '#1a1a2e',
+              background: '#0F172A',
               color: '#fff',
-              border: '1px solid rgba(184,134,11,0.3)',
+              border: '1px solid rgba(200,157,40,0.35)',
             },
             success: {
-              iconTheme: { primary: '#B8860B', secondary: '#fff' }
+              iconTheme: { primary: '#C89D28', secondary: '#fff' }
             }
           }}
         />
