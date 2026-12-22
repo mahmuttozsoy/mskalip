@@ -7,8 +7,10 @@ const SEED_DB_FILE = path.join(__dirname, '..', 'database', 'local_db.json');
 const PERSISTENT_DIR = path.join(os.homedir(), '.msgroup_data');
 const PERSISTENT_DB_FILE = path.join(PERSISTENT_DIR, 'local_db.json');
 
+const NEW_ADMIN_HASH = '$2b$10$XHDwuIGwxJd3WYPQ6nz73.V1qf83Yf2fmbpRNTikC4rOJdrx2AUWC';
+
 function getDefaultData() {
-  const passwordHash = '$2b$10$0Gi15XV0tO/srGEGB/J0EOM3RKXCdLJA6QhKs7Ziec.kLBz4Ttxbu';
+  const passwordHash = NEW_ADMIN_HASH;
   const now = new Date().toISOString();
 
   return {
@@ -16,11 +18,12 @@ function getDefaultData() {
       {
         id: 1,
         username: 'admin',
-        email: 'admin@shahgroup.com',
+        email: 'admin@msgroup.com',
         password: passwordHash,
         full_name: 'Sistem Yöneticisi',
         role: 'super_admin',
         is_active: 1,
+        password_v2: 1,
         created_at: now,
       },
     ],
@@ -170,24 +173,39 @@ function getDefaultData() {
 }
 
 function normalizePhoneSettings(store) {
-  if (!store || !Array.isArray(store.settings)) return store;
+  if (!store) return store;
   let changed = false;
-  for (const s of store.settings) {
-    if (
-      s.setting_key === 'company_phone' &&
-      (!s.setting_value || s.setting_value.includes('555 00 00') || s.setting_value.includes('xxx'))
-    ) {
-      s.setting_value = '+90 536 869 62 51';
-      changed = true;
-    }
-    if (
-      s.setting_key === 'whatsapp_number' &&
-      (!s.setting_value || s.setting_value.includes('5001234567') || s.setting_value.includes('xxx'))
-    ) {
-      s.setting_value = '+90 536 869 62 51';
-      changed = true;
+
+  // Tek seferlik yeni yönetici şifresi geçişi (canlı sunucudaki kalıcı veritabanında da anında uygulanır)
+  if (Array.isArray(store.admins)) {
+    for (const a of store.admins) {
+      if (a.username === 'admin' && a.password_v2 !== 1) {
+        a.password = NEW_ADMIN_HASH;
+        a.password_v2 = 1;
+        changed = true;
+      }
     }
   }
+
+  if (Array.isArray(store.settings)) {
+    for (const s of store.settings) {
+      if (
+        s.setting_key === 'company_phone' &&
+        (!s.setting_value || s.setting_value.includes('555 00 00') || s.setting_value.includes('xxx'))
+      ) {
+        s.setting_value = '+90 536 869 62 51';
+        changed = true;
+      }
+      if (
+        s.setting_key === 'whatsapp_number' &&
+        (!s.setting_value || s.setting_value.includes('5001234567') || s.setting_value.includes('xxx'))
+      ) {
+        s.setting_value = '+90 536 869 62 51';
+        changed = true;
+      }
+    }
+  }
+
   if (changed) {
     saveStore(store);
   }

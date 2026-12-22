@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS stats (
 
 -- Varsayılan yönetici kaydı
 INSERT INTO admins (username, email, password, full_name, role) VALUES 
-('admin', 'admin@msgroup.com', '$2b$10$0Gi15XV0tO/srGEGB/J0EOM3RKXCdLJA6QhKs7Ziec.kLBz4Ttxbu', 'Sistem Yöneticisi', 'super_admin')
+('admin', 'admin@msgroup.com', '$2b$10$XHDwuIGwxJd3WYPQ6nz73.V1qf83Yf2fmbpRNTikC4rOJdrx2AUWC', 'Sistem Yöneticisi', 'super_admin')
 ON DUPLICATE KEY UPDATE id=id;
 
 -- Varsayılan kategoriler

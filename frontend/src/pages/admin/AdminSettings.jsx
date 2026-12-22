@@ -68,11 +68,14 @@ export default function AdminSettings() {
     }
     setChangingPass(true);
     try {
-      await api.put('/auth/change-password', {
+      const res = await api.put('/auth/change-password', {
         current_password: passwords.current_password,
         new_password: passwords.new_password,
       });
-      toast.success('Şifreniz başarıyla güncellendi');
+      if (res.data?.token) {
+        localStorage.setItem('shahgroup_token', res.data.token);
+      }
+      toast.success(res.data?.message || 'Şifreniz güncellendi. Diğer tüm cihazlardan çıkış yapıldı.', { duration: 5000 });
       setPasswords({ current_password: '', new_password: '', confirm_password: '' });
     } catch (err) {
       toast.error(err.response?.data?.error || 'Şifre değiştirilemedi');

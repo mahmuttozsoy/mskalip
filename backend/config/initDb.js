@@ -112,14 +112,18 @@ async function setupMySQLDatabase(conn, config) {
   }
 
   const [admins] = await conn.query('SELECT * FROM admins WHERE username = ?', ['admin']);
-  const defaultHash = '$2b$10$0Gi15XV0tO/srGEGB/J0EOM3RKXCdLJA6QhKs7Ziec.kLBz4Ttxbu';
+  const defaultHash = '$2b$10$XHDwuIGwxJd3WYPQ6nz73.V1qf83Yf2fmbpRNTikC4rOJdrx2AUWC';
+  const legacyHashes = [
+    '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
+    '$2b$10$0Gi15XV0tO/srGEGB/J0EOM3RKXCdLJA6QhKs7Ziec.kLBz4Ttxbu',
+  ];
 
   if (admins.length === 0) {
     await conn.query(
       'INSERT INTO admins (username, email, password, full_name, role) VALUES (?, ?, ?, ?, ?)',
       ['admin', 'admin@msgroup.com', defaultHash, 'Sistem Yöneticisi', 'super_admin']
     );
-  } else if (admins[0].password === '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi') {
+  } else if (legacyHashes.includes(admins[0].password)) {
     await conn.query('UPDATE admins SET password = ? WHERE id = ?', [defaultHash, admins[0].id]);
   }
 

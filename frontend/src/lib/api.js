@@ -23,13 +23,19 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor - 401 hatalarında logout
+// Response interceptor - 401 (şifre değişikliği / oturum sonlanması) hatalarında anında çıkış
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
       const path = window.location.pathname;
       if (path.startsWith('/admin') && path !== '/admin/login') {
+        const msg =
+          error.response?.data?.error ||
+          'Şifre değiştirildiği için oturumunuz kapatıldı. Lütfen tekrar giriş yapın.';
+        try {
+          sessionStorage.setItem('admin_logout_reason', msg);
+        } catch {}
         localStorage.removeItem('shahgroup_token');
         localStorage.removeItem('shahgroup_user');
         window.location.href = '/admin/login';
