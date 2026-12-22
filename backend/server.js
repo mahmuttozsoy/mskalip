@@ -35,6 +35,16 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/uploads', express.static(path.join(__dirname, '..', 'frontend', 'public', 'uploads')));
 app.use('/uploads', express.static(path.join(__dirname, '..', 'frontend', 'dist', 'uploads')));
 
+// Tüm API yanıtlarında LiteSpeed ve tarayıcı önbelleğini kapat (Admin paneli değişiklikleri sitede anında görünsün)
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+  res.setHeader('Surrogate-Control', 'no-store');
+  res.setHeader('X-LiteSpeed-Cache-Control', 'no-cache');
+  next();
+});
+
 // API Routes
 const authRoutes = require('./routes/auth');
 const projectRoutes = require('./routes/projects');

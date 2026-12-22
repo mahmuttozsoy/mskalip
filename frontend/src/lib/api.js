@@ -11,12 +11,17 @@ const api = axios.create({
   timeout: 30000,
 });
 
-// Request interceptor - JWT token ekle
+// Request interceptor - JWT token ekle ve GET isteklerinde önbelleği devre dışı bırak
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('shahgroup_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
+    }
+    if ((config.method || 'get').toLowerCase() === 'get') {
+      config.params = { ...(config.params || {}), _t: Date.now() };
+      config.headers['Cache-Control'] = 'no-cache';
+      config.headers['Pragma'] = 'no-cache';
     }
     return config;
   },
